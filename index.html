@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10251e" />
+    <meta name="description" content="Klubhistorie, profiler og rekorder for marcus allback forever i Virtual Manager." />
+    <title>marcus allback forever — Klubarkiv</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="marcus allback forever, forsiden">
+          <span class="brand-mark">MF</span>
+          <span><strong>marcus allback forever</strong><small>KLUBARKIV · VIRTUAL MANAGER</small></span>
+        </a>
+        <nav class="main-nav" aria-label="Hovednavigation">
+          <a class="active" href="#overblik">Overblik</a>
+          <a href="#rekorder">Rekorder</a>
+          <a href="#egen-avl">Egen avl</a>
+          <a href="#trup">Trup</a>
+          <a href="#historik">Historik</a>
+        </nav>
+        <div class="live-tag"><span></span> KLUBARKIV</div>
+      </header>
+
+      <main id="top">
+        <section class="hero" id="overblik">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> EN KLUB. MANGE SÆSONER.</p>
+            <h1>Historien om<br /><em>vores hold.</em></h1>
+            <p class="hero-intro">Spillerne, kampene og øjeblikkene, der har bygget <strong>marcus allback forever</strong>.</p>
+            <a class="hero-link" href="#rekorder">Gå på opdagelse <span>↘</span></a>
+          </div>
+          <div class="hero-side">
+            <div class="hero-stamp"><span>VM</span><small>SIDEN<br />SÆSON 1</small></div>
+            <div class="hero-note"><span class="note-rule"></span><p>Tal fra managerens<br />egne klubnoter</p><small id="updated-label">OPDATERET —</small></div>
+          </div>
+          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+          <div class="hero-grass"></div>
+        </section>
+
+        <section class="stats-strip" aria-label="Klubtal">
+          <article><span class="stat-icon">◎</span><div><strong id="sum-matches">—</strong><small>kampe i top 8</small></div></article>
+          <article><span class="stat-icon">⚽</span><div><strong id="top-scorer-goals">—</strong><small>mål af topscoreren</small></div></article>
+          <article><span class="stat-icon">✳</span><div><strong id="active-roster">—</strong><small>spillere på holdoversigten</small></div></article>
+          <article class="stat-period"><span class="stat-icon">↗</span><div><strong>2004—26</strong><small>klubhistorie i arkivet</small></div></article>
+        </section>
+
+        <section class="section-block" id="rekorder">
+          <div class="section-heading">
+            <div><p class="eyebrow">KLUBBENS JERNMÆND</p><h2>Flest kampe</h2></div>
+            <p class="section-aside">De spillere, der har trukket trøjen over hovedet flest gange.</p>
+          </div>
+          <div class="records-layout">
+            <div class="table-card">
+              <div class="table-topline"><span>SPILLER</span><span>KAMPE</span><span>MÅL</span><span>SNIT</span></div>
+              <div id="appearances-list" class="appearances-list"></div>
+              <div class="table-foot"><span>ARKIV · HISTORISKE SPILLERE</span><span id="player-count">—</span></div>
+            </div>
+            <aside class="record-feature" id="top-scorer-card">
+              <div class="feature-label"><span class="medal">✦</span> KLUBBENS TOPSCORER</div>
+              <div class="feature-portrait" id="scorer-portrait"></div>
+              <div class="feature-number" id="scorer-number">—</div>
+              <h3 id="scorer-name">—</h3>
+              <p>mål for klubben</p>
+              <div class="feature-bottom"><span>FLERE KAMPER<br />FLERE MINDER</span><span class="arrow-mark">↗</span></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="homegrown" id="egen-avl">
+          <div class="homegrown-copy">
+            <p class="eyebrow">FRA EGEN JORD</p>
+            <h2>Talenter med<br /><em>klubbens DNA.</em></h2>
+            <p>Spillere opdaget og udviklet i klubben. Her kan vi følge vurderinger, udvikling og de næste, der bryder igennem.</p>
+            <div class="homegrown-note"><span>✳</span><div><strong>Egen avl</strong><small>En historie, der fortsætter hver sæson.</small></div></div>
+          </div>
+          <div id="homegrown-grid" class="homegrown-grid"></div>
+          <div class="homegrown-watermark">YOUTH<br />TO FIRST TEAM</div>
+        </section>
+
+        <section class="section-block squad-section" id="trup">
+          <div class="section-heading">
+            <div><p class="eyebrow">HOLDOVERSIGT · 22/22</p><h2>Truppen lige nu</h2></div>
+            <p class="section-aside">Et øjebliksbillede af holdet. Søg efter navn, vælg position, og sortér efter vurdering.</p>
+          </div>
+          <div class="squad-summary"><span class="summary-mark">↗</span><div><small>MARKEDSVÆRDI I HOLDOVERSIGTEN</small><strong id="squad-total-value">—</strong></div><p>Summeret fra de viste spillerpriser</p></div>
+          <div class="squad-tools">
+            <label class="squad-search"><span aria-hidden="true">⌕</span><input id="squad-search" type="search" placeholder="Søg spiller" aria-label="Søg spiller" /></label>
+            <div class="position-filters" role="group" aria-label="Filtrér efter position">
+              <button type="button" class="filter-chip selected" data-filter="Alle">Alle</button>
+              <button type="button" class="filter-chip" data-filter="Målmand">Målmænd</button>
+              <button type="button" class="filter-chip" data-filter="Forsvar">Forsvar</button>
+              <button type="button" class="filter-chip" data-filter="Midtbane">Midtbane</button>
+              <button type="button" class="filter-chip" data-filter="Angreb">Angreb</button>
+            </div>
+            <label class="sort-select">SORTÉR
+              <select id="squad-sort" aria-label="Sortér spillere">
+                <option value="rating">Vurdering</option>
+                <option value="name">Navn</option>
+              </select>
+            </label>
+          </div>
+          <div class="squad-meta"><span id="squad-result-count">—</span><span>VURDERING · VÆRDI</span></div>
+          <div id="squad-grid" class="squad-grid"></div>
+          <p class="snapshot-note">Værdier og vurderinger er fra det delte holdoversigtsscreenshot og kan være ændret i spillet siden.</p>
+        </section>
+
+        <section class="section-block history-section" id="historik">
+          <div class="section-heading">
+            <div><p class="eyebrow">FRA KLUBBENS LOGBOG</p><h2>Spillerhistorik</h2></div>
+            <p class="section-aside">Signinger, kampe og mål samlet fra spillerprofilerne.</p>
+          </div>
+          <div class="history-grid" id="history-grid"></div>
+        </section>
+
+        <section class="roster-banner">
+          <div><p class="eyebrow">HER OG NU</p><h2>Fortællingen<br />fortsætter.</h2></div>
+          <div class="roster-count"><strong id="roster-count-large">—</strong><span>spillere i<br />holdoversigten</span></div>
+          <p>Arkivet kan vokse med hver ny spiller, hver milepæl og hver sæson.</p>
+        </section>
+      </main>
+
+      <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">MF</span><span><strong>marcus allback forever</strong><small>KLUBARKIV · VIRTUAL MANAGER</small></span></a><span>ET LEVENDE KLUBARKIV</span><a href="#top">TIL TOPPEN ↑</a></footer>
+    </div>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
