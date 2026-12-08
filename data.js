@@ -15,7 +15,7 @@ window.CLUB_DATA = {
     { id: "mads-flach-asp", name: "Mads Flach Asp", matches: 1999, goals: 734, average: 6.8, period: "2025–2026", photo: "assets/photos/mads-flach-asp.jpg" },
     { id: "jonathan-asp", name: "Jonathan Asp", matches: 1917, goals: null, average: null, period: "2024–2025", photo: "assets/photos/jonathan-asp.jpg" },
     { id: "gudmund-nygaard-asp", name: "Gudmund Nygaard Asp", matches: 1846, goals: null, average: null, period: "2024–2026" },
-    { id: "claes-frost-asp", name: "Claes Frost Asp", matches: 1819, goals: null, average: null, period: "Historisk" },
+    { id: "claes-frost-asp", name: "Claes Frost Asp", matches: 1819, goals: 0, average: 5.8, period: "2025 · Historisk", photo: "assets/photos/claes-frost-asp.jpg" },
     { id: "nicolaj-nygaard-asp", name: "Nicolaj Nygaard Asp", matches: 1709, goals: 26, average: 6.4, period: "2024–2025", photo: "assets/photos/nicolaj-nygaard-asp.jpg" }
   ],
   homegrown: [
@@ -65,6 +65,13 @@ window.CLUB_DATA = {
     { name: "Emil Pagnol", position: "Angreb", rating: 8, value: 21300, transferListed: 150000 }
   ],
   histories: [
+    { player: "Claes Frost Asp", date: "04.12 · 16:01", detail: "Købt af Samba BK fra De Norske Løver", fee: "1 C", matches: 18, goals: 0, average: 6.2 },
+    { player: "Claes Frost Asp", date: "03.12 · 16:00", detail: "Frigivet fra De Norske Løver ved kontraktudløb", fee: "0 C", matches: null, goals: null, average: null },
+    { player: "Claes Frost Asp", date: "15.11 · 15:51", detail: "Købt af De Norske Løver fra Gemunde", fee: "40.006 C", matches: 82, goals: 0, average: 6.1 },
+    { player: "Claes Frost Asp", date: "14.11 · 15:50", detail: "Frigivet fra Gemunde ved kontraktudløb", fee: "0 C", matches: null, goals: null, average: null },
+    { player: "Claes Frost Asp", date: "30.10 · 15:42", detail: "Købt af Gemunde fra Cosmos Olympic", fee: "127.000 C", matches: 65, goals: 0, average: 6.0 },
+    { player: "Claes Frost Asp", date: "18.10 · 19:30", detail: "Købt af Cosmos Olympic fra marcus allback forever", fee: "399.999 C", matches: 5, goals: 0, average: 5.2 },
+    { player: "Claes Frost Asp", date: "03.02.2025 · 20:29", detail: "Hentet på fri transfer af marcus allback forever", fee: "2.051 C", matches: 1819, goals: 0, average: 5.8 },
     { player: "Bertram Asp", date: "22.05.2024 · 06:15", detail: "Hentet på fri transfer", fee: "2.277 C", matches: 2335, goals: 0, average: 7.1 },
     { player: "Paw Nygaard Asp", date: "26.09.2024 · 11:48", detail: "Hentet på fri transfer", fee: "2.637 C", matches: 2118, goals: 159, average: 6.7 },
     { player: "Nicolaj Nygaard Asp", date: "30.06.2024 · 11:58", detail: "Hentet på fri transfer", fee: "2.010 C", matches: 1709, goals: 26, average: 6.4 },
