@@ -21,6 +21,7 @@
         <nav class="main-nav" aria-label="Hovednavigation">
           <a class="active" href="#overblik">Overblik</a>
           <a href="#rekorder">Rekorder</a>
+          <a href="#saesonhistorik">Sæsoner</a>
           <a href="#egen-avl">Egen avl</a>
           <a href="#trup">Trup</a>
           <a href="#regnskab">Regnskab</a>
@@ -50,6 +51,31 @@
           <article><span class="stat-icon">⚽</span><div><strong id="top-scorer-goals">—</strong><small>mål af topscoreren</small></div></article>
           <article><span class="stat-icon">✳</span><div><strong id="active-roster">—</strong><small>spillere på holdoversigten</small></div></article>
           <article class="stat-period"><span class="stat-icon">↗</span><div><strong>2004—26</strong><small>klubhistorie i arkivet</small></div></article>
+        </section>
+
+        <section class="section-block season-section" id="saesonhistorik">
+          <div class="section-heading">
+            <div><p class="eyebrow">FRA KLUBBENS HISTORIK</p><h2>Sæson for sæson</h2></div>
+            <p class="section-aside">Liga, placering, målforskel og point fra 2007 og frem.</p>
+          </div>
+          <div class="season-highlights">
+            <article><span>SÆSONER I ARKIVET</span><strong id="season-total">—</strong><small>registreret i klubhistorikken</small></article>
+            <article><span>BEDSTE PLACERING</span><strong id="season-best-place">—</strong><small id="season-best-league">—</small></article>
+            <article><span>SENESTE SÆSON</span><strong id="season-latest-place">—</strong><small id="season-latest-label">—</small></article>
+          </div>
+          <article class="season-chart-card">
+            <div class="finance-subhead"><div><span class="eyebrow">PLACERING GENNEM TIDEN</span><h3>Udvikling i ligaerne</h3></div><label class="week-picker"><span>VIS ÅR</span><select id="season-year-select" aria-label="Filtrér sæsonhistorik efter år"></select></label></div>
+            <p class="season-chart-hint">Lavere placeringstal ligger højere i grafen. Vælg et år for at zoome ind.</p>
+            <div id="season-chart" class="season-chart" role="img" aria-label="Graf over klubbens placeringer gennem sæsonerne"></div>
+            <div class="season-records"><span><b>Største sejr</b><strong id="club-biggest-win">—</strong></span><span><b>Største nederlag</b><strong id="club-biggest-loss">—</strong></span><span><b>Flest mål i én kamp</b><strong id="club-most-goals">—</strong></span></div>
+          </article>
+          <article class="season-table-card">
+            <div class="ledger-head"><div><p class="eyebrow">ALLE SÆSONER</p><h3>Resultater og placeringer</h3></div><label class="ledger-search"><span>⌕</span><input id="season-search" type="search" placeholder="Søg liga eller sæson" aria-label="Søg i sæsonhistorikken" /></label></div>
+            <div class="ledger-meta"><span id="season-row-count">—</span><span>SÆSONER</span></div>
+            <div class="ledger-table-wrap"><table class="season-table"><thead><tr><th>Sæson</th><th>Liga</th><th>Plads</th><th>Målforskel</th><th>Point</th></tr></thead><tbody id="season-rows"></tbody></table></div>
+            <div class="ledger-pagination"><span id="season-page-label">—</span><div><button id="season-prev" type="button" aria-label="Forrige side">←</button><button id="season-next" type="button" aria-label="Næste side">→</button></div></div>
+          </article>
+          <p class="season-source-note">Historik indlæst fra Virtual Manager klubside 165607 den 8. december 2026.</p>
         </section>
 
         <section class="section-block" id="rekorder">
@@ -163,6 +189,7 @@
       <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">MF</span><span><strong>marcus allback forever</strong><small>KLUBARKIV · VIRTUAL MANAGER</small></span></a><span>ET LEVENDE KLUBARKIV</span><a href="#top">TIL TOPPEN ↑</a></footer>
     </div>
     <script src="data.js"></script>
+    <script src="club-history-data.js"></script>
     <script src="finance-data.js"></script>
     <script src="app.js"></script>
   </body>

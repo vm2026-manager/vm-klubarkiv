@@ -35,6 +35,71 @@
     if (scorer.photo) $("#scorer-portrait").style.cssText = portraitStyle(scorer);
   }
 
+  const clubHistory = window.CLUB_HISTORY;
+  if (clubHistory?.seasons?.length) {
+    const seasons = clubHistory.seasons;
+    const years = [...new Set(seasons.map((item) => item.season.slice(0, 4)))];
+    const yearSelect = $("#season-year-select");
+    const seasonSearch = $("#season-search");
+    const seasonRows = $("#season-rows");
+    const seasonPageSize = 20;
+    let activeYear = "all";
+    let seasonPage = 0;
+    const bestSeason = seasons.reduce((best, item) => item.position < best.position ? item : best, seasons[0]);
+    const latestSeason = seasons[seasons.length - 1];
+    $("#season-total").textContent = format(seasons.length);
+    $("#season-best-place").textContent = `Nr. ${format(bestSeason.position)}`;
+    $("#season-best-league").textContent = `${bestSeason.league} · ${bestSeason.season}`;
+    $("#season-latest-place").textContent = `Nr. ${format(latestSeason.position)}`;
+    $("#season-latest-label").textContent = `${latestSeason.league} · ${latestSeason.season}`;
+    $("#club-biggest-win").textContent = clubHistory.records.biggestWin;
+    $("#club-biggest-loss").textContent = clubHistory.records.biggestLoss;
+    $("#club-most-goals").textContent = clubHistory.records.mostGoalsInMatch;
+    yearSelect.innerHTML = `<option value="all">Alle år</option>${years.map((year) => `<option value="${year}">${year}</option>`).join("")}`;
+
+    const renderSeasonChart = () => {
+      const visible = activeYear === "all" ? seasons : seasons.filter((item) => item.season.startsWith(`${activeYear}-`));
+      const maxPosition = Math.max(...visible.map((item) => item.position), 1);
+      const width = 1000;
+      const height = 220;
+      const left = 34;
+      const right = 12;
+      const top = 14;
+      const bottom = 32;
+      const plotWidth = width - left - right;
+      const plotHeight = height - top - bottom;
+      const x = (index) => left + (visible.length < 2 ? plotWidth / 2 : index / (visible.length - 1) * plotWidth);
+      const y = (position) => top + (position - 1) / Math.max(1, maxPosition - 1) * plotHeight;
+      const points = visible.map((item, index) => `${x(index)},${y(item.position)}`).join(" ");
+      const ticks = [...new Set([1, Math.ceil(maxPosition / 3), Math.ceil(maxPosition * 2 / 3), maxPosition])].sort((a, b) => a - b);
+      const grid = ticks.map((tick) => `<line x1="${left}" x2="${width - right}" y1="${y(tick)}" y2="${y(tick)}" class="season-grid-line"/><text x="${left - 9}" y="${y(tick) + 3}" text-anchor="end" class="season-axis-label">${tick}</text>`).join("");
+      const dots = visible.map((item, index) => `<circle cx="${x(index)}" cy="${y(item.position)}" r="${visible.length > 100 ? 2 : 3.5}" class="season-dot"><title>${item.season} · ${item.league} · nr. ${item.position} · ${item.goals > 0 ? "+" : ""}${item.goals} mål · ${item.points} point</title></circle>`).join("");
+      const firstYear = visible[0].season.slice(0, 4);
+      const lastYear = visible[visible.length - 1].season.slice(0, 4);
+      $("#season-chart").innerHTML = `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true">${grid}<polyline points="${points}" class="season-line"/>${dots}<text x="${left}" y="${height - 7}" class="season-axis-label">${visible[0].season}</text><text x="${width - right}" y="${height - 7}" text-anchor="end" class="season-axis-label">${visible[visible.length - 1].season}</text></svg><div class="season-chart-caption">${visible.length} sæsoner · ${firstYear}${firstYear === lastYear ? "" : `–${lastYear}`}</div>`;
+    };
+
+    const renderSeasonTable = () => {
+      const query = seasonSearch.value.trim().toLocaleLowerCase("da-DK");
+      const filtered = seasons.filter((item) => (activeYear === "all" || item.season.startsWith(`${activeYear}-`)) && `${item.season} ${item.league}`.toLocaleLowerCase("da-DK").includes(query)).slice().reverse();
+      const pageCount = Math.max(1, Math.ceil(filtered.length / seasonPageSize));
+      seasonPage = Math.min(seasonPage, pageCount - 1);
+      const start = seasonPage * seasonPageSize;
+      const page = filtered.slice(start, start + seasonPageSize);
+      $("#season-row-count").textContent = `${format(filtered.length)} sæsoner${query ? " fundet" : ""}`;
+      $("#season-page-label").textContent = filtered.length ? `Viser ${format(start + 1)}–${format(Math.min(start + seasonPageSize, filtered.length))} af ${format(filtered.length)}` : "Ingen sæsoner";
+      $("#season-prev").disabled = seasonPage <= 0;
+      $("#season-next").disabled = seasonPage >= pageCount - 1;
+      seasonRows.innerHTML = page.length ? page.map((item) => `<tr><td class="season-code">${item.season}</td><td>${item.league}</td><td>${format(item.position)}</td><td class="${item.goals >= 0 ? "goal-positive" : "goal-negative"}">${item.goals > 0 ? "+" : ""}${format(item.goals)}</td><td>${format(item.points)}</td></tr>`).join("") : `<tr><td colspan="5" class="ledger-empty">Ingen sæsoner matcher søgningen.</td></tr>`;
+    };
+    const updateSeasons = () => { seasonPage = 0; renderSeasonChart(); renderSeasonTable(); };
+    yearSelect.addEventListener("change", () => { activeYear = yearSelect.value; updateSeasons(); });
+    seasonSearch.addEventListener("input", () => { seasonPage = 0; renderSeasonTable(); });
+    $("#season-prev").addEventListener("click", () => { seasonPage -= 1; renderSeasonTable(); });
+    $("#season-next").addEventListener("click", () => { seasonPage += 1; renderSeasonTable(); });
+    updateSeasons();
+  }
+
   $("#homegrown-grid").innerHTML = data.homegrown.map((player) => `<article class="homegrown-card">
     ${portrait(player, "portrait")}
     <div><span class="card-rank">NR. ${String(player.rank).padStart(2, "0")} · EGEN AVL</span><h3>${player.name}</h3><p>${player.position}</p><div class="rating-badge"><strong>${player.rating}</strong><small>vurdering</small></div></div>
