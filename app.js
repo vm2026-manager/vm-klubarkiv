@@ -57,9 +57,9 @@
       .sort((a, b) => sort.value === "name" ? a.name.localeCompare(b.name, "da") : b.rating - a.rating);
     $("#squad-result-count").textContent = `${visible.length} AF ${data.squad.length} SPILLERE`;
     squadGrid.innerHTML = visible.length ? visible.map((player) => `<article class="squad-card">
-      <div class="squad-card-head"><span class="position-tag">${player.position}</span><span class="rating-dot">${player.rating}</span></div>
+      <div class="squad-card-head"><div class="squad-card-meta">${player.photo ? `<span class="squad-card-portrait" style="${portraitStyle(player)}"></span>` : ""}<span class="position-tag">${player.position}</span>${player.transferListed ? `<span class="sale-tag">TIL SALG</span>` : ""}</div><span class="rating-dot">${player.rating}</span></div>
       <h3>${player.name}</h3>
-      <div class="squad-card-bottom"><span>VURDERING <strong>${player.rating}</strong></span><span>VÆRDI <strong>${format(player.value)} C</strong></span></div>
+      <div class="squad-card-bottom"><span>VURDERING <strong>${player.rating}</strong></span><span>${player.transferListed ? "SALGSPRIS" : "VÆRDI"} <strong>${format(player.transferListed || player.value)} C</strong></span></div>
     </article>`).join("") : `<div class="empty-state">Ingen spillere matcher søgningen.</div>`;
   };
   search.addEventListener("input", renderSquad);

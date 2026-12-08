@@ -18,4 +18,4 @@ Upload indholdet i denne mappe til roden af et GitHub-repository, og vælg deref
 
 ## Datagrundlag
 
-Spillerhistorikken og trupoversigten er indtastet fra de screenshots, der blev delt i chatten. Kampantal, vurderinger og markedsværdier kan ændre sig i Virtual Manager; opdatér `data.js`, når der kommer nye tal. Historikken viser kendte mål og gennemsnit, mens ukendte værdier står tomme.
+Spillerhistorikken og den aktuelle trupoversigt (41/42) er indtastet fra screenshots delt i chatten den 8. december 2026. Kampantal, vurderinger og markedsværdier kan ændre sig i Virtual Manager; opdatér `data.js`, når der kommer nye tal. Historikken viser kendte mål og gennemsnit, mens ukendte værdier står tomme.
