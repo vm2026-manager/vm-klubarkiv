@@ -12,10 +12,12 @@ En statisk, mobilvenlig klubside, der kan udgives direkte på GitHub Pages. Side
 
 Manglende mål eller gennemsnit kan stå som `null`; siden viser en tankestreg. Truppen, vurderinger og markedsværdier ligger i `squad`. Billeder angives som en relativ sti i `photo`, fx `assets/photos/nyt-spillerportraet.jpg`. De medfølgende billeder er beskårne portrætter fra de delte screenshots.
 
+Ugeregnskaber og de tilhørende posteringer ligger i `finance-data.js`. Siden viser de seneste ti uger med ugevalg, kategorier og søgbare posteringer. Regnskabstallene vises offentligt på GitHub Pages.
+
 ## GitHub Pages
 
 Upload indholdet i denne mappe til roden af et GitHub-repository, og vælg derefter **Settings → Pages → Deploy from a branch → main / root**.
 
 ## Datagrundlag
 
-Spillerhistorikken og den aktuelle trupoversigt (41/42) er indtastet fra screenshots delt i chatten den 8. december 2026. Kampantal, vurderinger og markedsværdier kan ændre sig i Virtual Manager; opdatér `data.js`, når der kommer nye tal. Historikken viser kendte mål og gennemsnit, mens ukendte værdier står tomme.
+Spillerhistorikken og den aktuelle trupoversigt (41/42) er indtastet fra screenshots delt i chatten den 8. december 2026. Kampantal, vurderinger og markedsværdier kan ændre sig i Virtual Manager; opdatér `data.js`, når der kommer nye tal. Historikken viser kendte mål og gennemsnit, mens ukendte værdier står tomme. Regnskabsdata og posteringer er hentet fra managerens eksport for uge 2026-41–2026-50; uge 50 er et delvist regnskab pr. 8. december.

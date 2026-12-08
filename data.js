@@ -15,6 +15,7 @@ window.CLUB_DATA = {
     { id: "mads-flach-asp", name: "Mads Flach Asp", matches: 1999, goals: 734, average: 6.8, period: "2025–2026", photo: "assets/photos/mads-flach-asp.jpg" },
     { id: "jonathan-asp", name: "Jonathan Asp", matches: 1917, goals: null, average: null, period: "2024–2025", photo: "assets/photos/jonathan-asp.jpg" },
     { id: "gudmund-nygaard-asp", name: "Gudmund Nygaard Asp", matches: 1846, goals: null, average: null, period: "2024–2026" },
+    { id: "gudmund-blicher-asp", name: "Gudmund Blicher Asp", matches: 1825, goals: 3, average: 5.8, period: "2025–2026", photo: "assets/photos/gudmund-blicher-asp.jpg" },
     { id: "claes-frost-asp", name: "Claes Frost Asp", matches: 1819, goals: 0, average: 5.8, period: "2025 · Historisk", photo: "assets/photos/claes-frost-asp.jpg" },
     { id: "nicolaj-nygaard-asp", name: "Nicolaj Nygaard Asp", matches: 1709, goals: 26, average: 6.4, period: "2024–2025", photo: "assets/photos/nicolaj-nygaard-asp.jpg" }
   ],
@@ -65,6 +66,8 @@ window.CLUB_DATA = {
     { name: "Emil Pagnol", position: "Angreb", rating: 8, value: 21300, transferListed: 150000 }
   ],
   histories: [
+    { player: "Gudmund Blicher Asp", date: "25.10 · 20:05", detail: "Købt af Sons Of The Desert fra marcus allback forever", fee: "2.000.001 C", matches: 170, goals: 0, average: 5.9 },
+    { player: "Gudmund Blicher Asp", date: "20.04.2025 · 07:37", detail: "Hentet på fri transfer af marcus allback forever", fee: "1.229 C", matches: 1655, goals: 3, average: 5.8 },
     { player: "Claes Frost Asp", date: "04.12 · 16:01", detail: "Købt af Samba BK fra De Norske Løver", fee: "1 C", matches: 18, goals: 0, average: 6.2 },
     { player: "Claes Frost Asp", date: "03.12 · 16:00", detail: "Frigivet fra De Norske Løver ved kontraktudløb", fee: "0 C", matches: null, goals: null, average: null },
     { player: "Claes Frost Asp", date: "15.11 · 15:51", detail: "Købt af De Norske Løver fra Gemunde", fee: "40.006 C", matches: 82, goals: 0, average: 6.1 },

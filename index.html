@@ -23,6 +23,7 @@
           <a href="#rekorder">Rekorder</a>
           <a href="#egen-avl">Egen avl</a>
           <a href="#trup">Trup</a>
+          <a href="#regnskab">Regnskab</a>
           <a href="#historik">Historik</a>
         </nav>
         <div class="live-tag"><span></span> KLUBARKIV</div>
@@ -45,7 +46,7 @@
         </section>
 
         <section class="stats-strip" aria-label="Klubtal">
-          <article><span class="stat-icon">◎</span><div><strong id="sum-matches">—</strong><small>kampe i top 8</small></div></article>
+          <article><span class="stat-icon">◎</span><div><strong id="sum-matches">—</strong><small>kampe i spillerarkivet</small></div></article>
           <article><span class="stat-icon">⚽</span><div><strong id="top-scorer-goals">—</strong><small>mål af topscoreren</small></div></article>
           <article><span class="stat-icon">✳</span><div><strong id="active-roster">—</strong><small>spillere på holdoversigten</small></div></article>
           <article class="stat-period"><span class="stat-icon">↗</span><div><strong>2004—26</strong><small>klubhistorie i arkivet</small></div></article>
@@ -82,6 +83,39 @@
           </div>
           <div id="homegrown-grid" class="homegrown-grid"></div>
           <div class="homegrown-watermark">YOUTH<br />TO FIRST TEAM</div>
+        </section>
+
+        <section class="section-block finance-section" id="regnskab">
+          <div class="section-heading">
+            <div><p class="eyebrow">KLUBØKONOMI · SÆSON 2026</p><h2>Regnskab uge for uge</h2></div>
+            <p class="section-aside">Indtægter, udgifter og posteringer fra de seneste ti regnskabsuger.</p>
+          </div>
+          <div class="finance-highlights">
+            <article><span>AFSLUTTEDE UGER · 41–49</span><strong id="finance-completed-total">—</strong><small>samlet resultat for ni hele uger</small></article>
+            <article><span>BEDSTE UGE</span><strong id="finance-best-week">—</strong><small id="finance-best-result">—</small></article>
+            <article><span>AKTUEL BALANCE · UGE 50</span><strong id="finance-balance">—</strong><small>vist i Virtual Manager pr. 8. december</small></article>
+          </div>
+          <div class="finance-workspace">
+            <div class="finance-chart-card">
+              <div class="finance-subhead"><div><span class="eyebrow">RESULTAT PR. UGE</span><h3>Ti ugers udvikling</h3></div><span class="chart-unit">CREDITS (C)</span></div>
+              <div id="finance-chart" class="finance-chart"></div>
+              <p class="finance-note">Uge 50 er et igangværende regnskab, opgjort 8. december 2026.</p>
+            </div>
+            <article class="finance-detail-card">
+              <div class="finance-detail-head"><div><span class="eyebrow">UGENS POSTER</span><h3 id="finance-detail-title">Regnskab</h3></div><label class="week-picker"><span>VÆLG UGE</span><select id="finance-week-select" aria-label="Vælg regnskabsuge"></select></label></div>
+              <div class="finance-result"><span>UGENS RESULTAT</span><strong id="finance-detail-result">—</strong></div>
+              <div class="finance-columns">
+                <div><h4>Indtægter</h4><div id="finance-income-list"></div></div>
+                <div><h4>Udgifter</h4><div id="finance-expense-list"></div></div>
+              </div>
+            </article>
+          </div>
+          <div class="finance-ledger-card">
+            <div class="ledger-head"><div><span class="eyebrow">KONTOPRÆCISERING</span><h3>Posteringer for <span id="ledger-week-title">—</span></h3></div><label class="ledger-search"><span aria-hidden="true">⌕</span><input id="ledger-search" type="search" placeholder="Søg i posteringer" aria-label="Søg i posteringer" /></label></div>
+            <div class="ledger-meta"><span id="ledger-count">—</span><span>NYESTE POSTER ØVERST</span></div>
+            <div class="ledger-table-wrap"><table class="ledger-table"><thead><tr><th>Tidspunkt</th><th>Postering</th><th>Beløb</th></tr></thead><tbody id="ledger-rows"></tbody></table></div>
+            <div class="ledger-pagination"><span id="ledger-page-label">—</span><div><button id="ledger-prev" type="button" aria-label="Forrige side">←</button><button id="ledger-next" type="button" aria-label="Næste side">→</button></div></div>
+          </div>
         </section>
 
         <section class="section-block squad-section" id="trup">
@@ -129,6 +163,7 @@
       <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">MF</span><span><strong>marcus allback forever</strong><small>KLUBARKIV · VIRTUAL MANAGER</small></span></a><span>ET LEVENDE KLUBARKIV</span><a href="#top">TIL TOPPEN ↑</a></footer>
     </div>
     <script src="data.js"></script>
+    <script src="finance-data.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

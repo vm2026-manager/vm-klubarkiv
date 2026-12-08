@@ -70,4 +70,83 @@
     renderSquad();
   }));
   renderSquad();
+
+  const financeData = window.FINANCE_DATA || [];
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[char]);
+  const money = (value) => `${format(value)} C`;
+  const currentFinanceWeek = financeData[financeData.length - 1];
+  const completedFinanceWeeks = financeData.filter((week) => week.balance == null);
+  const completedResult = completedFinanceWeeks.reduce((sum, week) => sum + week.result, 0);
+  const bestFinanceWeek = financeData.reduce((best, week) => week.result > best.result ? week : best, financeData[0]);
+  const balanceWeek = financeData.find((week) => week.balance != null);
+  const chart = $("#finance-chart");
+  const weekSelect = $("#finance-week-select");
+  const ledgerSearch = $("#ledger-search");
+  const ledgerRows = $("#ledger-rows");
+  const ledgerPageSize = 25;
+  let activeFinanceWeek = currentFinanceWeek?.week;
+  let ledgerPage = 0;
+
+  $("#finance-completed-total").textContent = money(completedResult);
+  $("#finance-best-week").textContent = bestFinanceWeek?.week || "—";
+  $("#finance-best-result").textContent = bestFinanceWeek ? `${money(bestFinanceWeek.result)} i overskud` : "—";
+  $("#finance-balance").textContent = balanceWeek ? money(balanceWeek.balance) : "—";
+  weekSelect.innerHTML = [...financeData].reverse().map((week) => `<option value="${week.week}">${week.week}${week.balance == null ? "" : " · foreløbig"}</option>`).join("");
+
+  const incomeLabels = [["sponsorer", "Sponsorer"], ["medier", "Medierettigheder"], ["transfers", "Transfers"], ["billetter", "Billetter"], ["andet", "Andet"]];
+  const expenseLabels = [["drift", "Drift"], ["opgraderinger", "Opgraderinger"], ["transfers", "Transfers"], ["lonninger", "Lønninger"], ["andet", "Andet"]];
+  const renderFinanceDetail = () => {
+    const week = financeData.find((item) => item.week === activeFinanceWeek);
+    if (!week) return;
+    $("#finance-detail-title").textContent = week.week;
+    $("#finance-detail-result").textContent = money(week.result);
+    $("#finance-income-list").innerHTML = incomeLabels.map(([key, label]) => `<div class="finance-item"><span>${label}</span><strong>${money(week.income[key])}</strong></div>`).join("") + `<div class="finance-item finance-total"><span>Indtægter i alt</span><strong>${money(week.income.total)}</strong></div>`;
+    $("#finance-expense-list").innerHTML = expenseLabels.map(([key, label]) => `<div class="finance-item"><span>${label}</span><strong>${money(week.expenses[key])}</strong></div>`).join("") + `<div class="finance-item finance-total"><span>Udgifter i alt</span><strong>${money(week.expenses.total)}</strong></div>`;
+    $("#ledger-week-title").textContent = week.week;
+    ledgerPage = 0;
+    renderLedger();
+  };
+
+  const renderFinanceChart = () => {
+    const maxResult = Math.max(...financeData.map((week) => week.result));
+    chart.innerHTML = financeData.map((week) => `<button type="button" class="finance-bar-row${week.week === activeFinanceWeek ? " selected" : ""}" data-week="${week.week}" aria-pressed="${week.week === activeFinanceWeek}">
+      <span class="finance-bar-week">${week.week.slice(-2)}</span><span class="finance-bar-track"><span class="finance-bar-fill" style="width:${Math.max(3, week.result / maxResult * 100)}%"></span></span><strong>${format(week.result)}</strong>
+    </button>`).join("");
+    chart.querySelectorAll(".finance-bar-row").forEach((button) => button.addEventListener("click", () => {
+      activeFinanceWeek = button.dataset.week;
+      weekSelect.value = activeFinanceWeek;
+      renderFinanceChart();
+      renderFinanceDetail();
+    }));
+  };
+
+  function renderLedger() {
+    const week = financeData.find((item) => item.week === activeFinanceWeek);
+    if (!week) return;
+    const query = ledgerSearch.value.trim().toLocaleLowerCase("da-DK");
+    const filtered = week.transactions.filter((item) => `${item.description} ${item.date}`.toLocaleLowerCase("da-DK").includes(query));
+    const pageCount = Math.max(1, Math.ceil(filtered.length / ledgerPageSize));
+    ledgerPage = Math.min(ledgerPage, pageCount - 1);
+    const start = ledgerPage * ledgerPageSize;
+    const page = filtered.slice(start, start + ledgerPageSize);
+    $("#ledger-count").textContent = `${filtered.length} posteringer${query ? " fundet" : ""}`;
+    $("#ledger-page-label").textContent = filtered.length ? `Viser ${start + 1}–${Math.min(start + ledgerPageSize, filtered.length)} af ${filtered.length}` : "Ingen posteringer";
+    $("#ledger-prev").disabled = ledgerPage <= 0;
+    $("#ledger-next").disabled = ledgerPage >= pageCount - 1;
+    ledgerRows.innerHTML = page.length ? page.map((item) => `<tr><td>${escapeHtml(item.date)}</td><td>${escapeHtml(item.description)}</td><td class="ledger-amount ${item.amount < 0 ? "negative" : "positive"}">${money(item.amount)}</td></tr>`).join("") : `<tr><td colspan="3" class="ledger-empty">Ingen posteringer matcher søgningen.</td></tr>`;
+  }
+
+  weekSelect.addEventListener("change", () => {
+    activeFinanceWeek = weekSelect.value;
+    renderFinanceChart();
+    renderFinanceDetail();
+  });
+  ledgerSearch.addEventListener("input", () => { ledgerPage = 0; renderLedger(); });
+  $("#ledger-prev").addEventListener("click", () => { ledgerPage -= 1; renderLedger(); });
+  $("#ledger-next").addEventListener("click", () => { ledgerPage += 1; renderLedger(); });
+  if (financeData.length) {
+    weekSelect.value = activeFinanceWeek;
+    renderFinanceChart();
+    renderFinanceDetail();
+  }
 })();
