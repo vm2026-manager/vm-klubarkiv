@@ -16,6 +16,8 @@ Ugeregnskaber og de tilhørende posteringer ligger i `finance-data.js`. Siden vi
 
 Klubbens sæsonplaceringer fra 2007 og frem ligger i `club-history-data.js`. Opdatér den fil med nye sæsonrækker, når klubhistorikken indsamles igen. Siden beregner graf, bedste placering og tabel ud fra datasættet.
 
+Vifarank-grafen i `assets/vifarank-udvikling-2026.png` er et screenshot indsat som øjebliksbillede. Den har ikke eksporterede datapunkter, så dens kurve vises som billede og aflæses ikke som præcise tal.
+
 ## GitHub Pages
 
 Upload indholdet i denne mappe til roden af et GitHub-repository, og vælg derefter **Settings → Pages → Deploy from a branch → main / root**.
