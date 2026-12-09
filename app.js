@@ -100,6 +100,43 @@
     updateSeasons();
   }
 
+  const vifarank = window.VIFARANK_DATA;
+  if (vifarank?.points?.length) {
+    const points = vifarank.points;
+    const best = points.reduce((a, b) => a.rank < b.rank ? a : b);
+    const worst = points.reduce((a, b) => a.rank > b.rank ? a : b);
+    const latest = points[points.length - 1];
+    $("#vifarank-best").textContent = `ca. ${format(best.rank)}`;
+    $("#vifarank-worst").textContent = `ca. ${format(worst.rank)}`;
+    $("#vifarank-latest").textContent = `ca. ${format(latest.rank)}`;
+    $("#vifarank-latest-date").textContent = new Date(`${latest.date}T12:00:00`).toLocaleDateString("da-DK", { day: "numeric", month: "long", year: "numeric" });
+    const width = 1000;
+    const height = 300;
+    const left = 45;
+    const right = 18;
+    const top = 14;
+    const bottom = 38;
+    const plotWidth = width - left - right;
+    const plotHeight = height - top - bottom;
+    const x = (index) => left + index / (points.length - 1) * plotWidth;
+    const y = (rank) => top + (rank - 50) / 400 * plotHeight;
+    const path = points.map((point, index) => `${index ? "L" : "M"}${x(index).toFixed(2)},${y(point.rank).toFixed(2)}`).join(" ");
+    const grid = Array.from({ length: 9 }, (_, i) => {
+      const rank = 50 + i * 50;
+      return `<line x1="${left}" x2="${width - right}" y1="${y(rank)}" y2="${y(rank)}" class="vifarank-grid"/><text x="${left - 9}" y="${y(rank) + 3}" text-anchor="end" class="vifarank-axis">${rank}</text>`;
+    }).join("");
+    const monthLabels = ["januar", "marts", "maj", "juli", "september", "november"].map((month, i) => {
+      const date = new Date(Date.UTC(2026, i * 2, 1));
+      const start = Date.parse(`${points[0].date}T00:00:00Z`);
+      const end = Date.parse(`${points[points.length - 1].date}T00:00:00Z`);
+      const ratio = (date.getTime() - start) / (end - start);
+      const position = left + ratio * plotWidth;
+      return `<text x="${position}" y="${height - 10}" text-anchor="middle" class="vifarank-axis">${month} 2026</text>`;
+    }).join("");
+    const markers = points.map((point, index) => `<circle cx="${x(index).toFixed(2)}" cy="${y(point.rank).toFixed(2)}" r="2.2" class="vifarank-point"><title>${point.date} · cirka nr. ${point.rank}</title></circle>`).join("");
+    $("#vifarank-chart").innerHTML = `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true">${grid}<path d="${path}" class="vifarank-line"/>${markers}${monthLabels}</svg>`;
+  }
+
   $("#homegrown-grid").innerHTML = data.homegrown.map((player) => `<article class="homegrown-card">
     ${portrait(player, "portrait")}
     <div><span class="card-rank">NR. ${String(player.rank).padStart(2, "0")} · EGEN AVL</span><h3>${player.name}</h3><p>${player.position}</p><div class="rating-badge"><strong>${player.rating}</strong><small>vurdering</small></div></div>

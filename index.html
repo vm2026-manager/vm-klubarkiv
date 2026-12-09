@@ -84,11 +84,16 @@
             <div><p class="eyebrow">RANKING · 2026</p><h2>Vifarank-udvikling</h2></div>
             <p class="section-aside">Rangens udsving gennem året: fald i foråret, fremgang hen over sommeren og ny tilbagegang i efteråret.</p>
           </div>
+          <div class="vifarank-highlights">
+            <article><span>BEDSTE AFLÆSTE RANG</span><strong id="vifarank-best">—</strong><small>cirka · laveste rangtal</small></article>
+            <article><span>LAVESTE AFLÆSTE RANG</span><strong id="vifarank-worst">—</strong><small>cirka · højeste rangtal</small></article>
+            <article><span>SIDSTE PUNKT</span><strong id="vifarank-latest">—</strong><small id="vifarank-latest-date">—</small></article>
+          </div>
           <figure class="vifarank-card">
-            <img src="assets/vifarank-udvikling-2026.png" alt="Graf over Vifarank-udviklingen i 2026. Rangeringen falder i foråret, forbedres hen over sommeren og falder igen i efteråret." loading="lazy" />
-            <figcaption><span>VIFARANK · 2026</span><span>Øjebliksbillede fra Virtual Manager</span></figcaption>
+            <div id="vifarank-chart" class="vifarank-chart" role="img" aria-label="Omtrentlige Vifarank-tal udledt af grafens SVG-punkter"></div>
+            <figcaption><span>VIFARANK · UDVIKLING</span><span>366 aflæste punkter · datoer og rang er omtrentlige</span></figcaption>
           </figure>
-          <p class="season-source-note">Grafen er indsat fra dit screenshot. De enkelte datapunkter er ikke aflæst som præcise tal.</p>
+          <details class="vifarank-source"><summary>Se screenshot og metode</summary><img src="assets/vifarank-udvikling-2026.png" alt="Det oprindelige screenshot af Vifarank-udviklingen i Virtual Manager." loading="lazy" /><p>Eksporten indeholder SVG-koordinater, ikke de oprindelige rangtal. Rangene er tilnærmet ud fra grafens 50–450-akse, og datoerne er fordelt dagligt ud fra punkternes jævne afstand og den viste tidsakse. Brug grafen som en visuel historik, ikke som præcise regnskabsdata.</p></details>
         </section>
 
         <section class="section-block" id="rekorder">
@@ -203,6 +208,7 @@
     </div>
     <script src="data.js"></script>
     <script src="club-history-data.js"></script>
+    <script src="vifarank-data.js"></script>
     <script src="finance-data.js"></script>
     <script src="app.js"></script>
   </body>
