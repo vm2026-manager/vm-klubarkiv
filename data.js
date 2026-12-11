@@ -5,13 +5,14 @@
 */
 window.CLUB_DATA = {
   club: "marcus allback forever",
-  updatedAt: "2026-12-08",
+  updatedAt: "2026-12-11",
   rosterCount: 41,
   topScorerId: "mads-flach-asp",
   appearances: [
     { id: "bertram-asp", name: "Bertram Asp", matches: 2335, goals: 0, average: 7.1, period: "2024–2026", photo: "assets/photos/bertram-asp.jpg" },
     { id: "allan-nygaard-asp", name: "Allan Nygaard Asp", matches: 2206, goals: null, average: null, period: "2024–2026" },
     { id: "paw-nygaard-asp", name: "Paw Nygaard Asp", matches: 2118, goals: 159, average: 6.7, period: "2024–2026", photo: "assets/photos/paw-nygaard-asp.jpg" },
+    { id: "sven-blicher-asp", name: "Sven Blicher Asp", matches: 2049, goals: 0, average: 6.0, period: "2025–2026 · Historisk", photo: "assets/photos/sven-blicher-asp.png" },
     { id: "mads-flach-asp", name: "Mads Flach Asp", matches: 1999, goals: 734, average: 6.8, period: "2025–2026", photo: "assets/photos/mads-flach-asp.jpg" },
     { id: "jonathan-asp", name: "Jonathan Asp", matches: 1917, goals: null, average: null, period: "2024–2025", photo: "assets/photos/jonathan-asp.jpg" },
     { id: "gudmund-nygaard-asp", name: "Gudmund Nygaard Asp", matches: 1846, goals: null, average: null, period: "2024–2026" },
@@ -66,6 +67,8 @@ window.CLUB_DATA = {
     { name: "Emil Pagnol", position: "Angreb", rating: 8, value: 21300, transferListed: 150000 }
   ],
   histories: [
+    { player: "Sven Blicher Asp", date: "10.12.2026 · 04:50", detail: "Frigivet fra marcus allback forever ved kontraktudløb", fee: "0 C", matches: null, goals: null, average: null },
+    { player: "Sven Blicher Asp", date: "13.04.2025 · 08:28", detail: "Hentet på fri transfer af marcus allback forever", fee: "1.529 C", matches: 2049, goals: 0, average: 6.0 },
     { player: "Gudmund Blicher Asp", date: "25.10 · 20:05", detail: "Købt af Sons Of The Desert fra marcus allback forever", fee: "2.000.001 C", matches: 170, goals: 0, average: 5.9 },
     { player: "Gudmund Blicher Asp", date: "20.04.2025 · 07:37", detail: "Hentet på fri transfer af marcus allback forever", fee: "1.229 C", matches: 1655, goals: 3, average: 5.8 },
     { player: "Claes Frost Asp", date: "04.12 · 16:01", detail: "Købt af Samba BK fra De Norske Løver", fee: "1 C", matches: 18, goals: 0, average: 6.2 },

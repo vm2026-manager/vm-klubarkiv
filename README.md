@@ -24,6 +24,6 @@ Upload indholdet i denne mappe til roden af et GitHub-repository, og vælg deref
 
 ## Datagrundlag
 
-Spillerhistorikken og den aktuelle trupoversigt (41/42) er indtastet fra screenshots delt i chatten den 8. december 2026. Kampantal, vurderinger og markedsværdier kan ændre sig i Virtual Manager; opdatér `data.js`, når der kommer nye tal. Historikken viser kendte mål og gennemsnit, mens ukendte værdier står tomme. Regnskabsdata og posteringer er hentet fra managerens eksport for uge 2026-41–2026-50; uge 50 er et delvist regnskab pr. 8. december.
+Spillerhistorikken og den aktuelle trupoversigt (41/42) er indtastet fra screenshots delt i chatten den 8. december 2026. Sven Blicher Asps historik er tilføjet fra screenshot delt 11. december 2026. Kampantal, vurderinger og markedsværdier kan ændre sig i Virtual Manager; opdatér `data.js`, når der kommer nye tal. Historikken viser kendte mål og gennemsnit, mens ukendte værdier står tomme. Regnskabsdata og posteringer er hentet fra managerens eksport for uge 2026-41–2026-50; uge 50 er et delvist regnskab pr. 8. december.
 
 Sæsonhistorikken indeholder 337 rækker fra klubside 165607, indsamlet den 8. december 2026. Den indeholder sæson, liga, placering, målforskel og point samt klubbens viste kamprekorder.
