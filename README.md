@@ -18,6 +18,8 @@ Klubbens sæsonplaceringer fra 2007 og frem ligger i `club-history-data.js`. Opd
 
 Vifarank-punkterne ligger i `vifarank-data.js`. Den seneste import havde 366 SVG-koordinater fra grafen, ikke de oprindelige rangtal. Rang er derfor tilnærmet lineært ud fra grafens akse, og dato er fordelt dagligt fra 9. december 2025 til 9. december 2026. Grafen markerer tallene som omtrentlige og indeholder et link til kildescreenshot’et `assets/vifarank-udvikling-2026.png`. Erstat estimaterne, hvis en senere eksport giver rå rang og dato.
 
+Historiske klubnedslag fra 2023 og træningsoversigten fra 22. september 2023 til 18. oktober 2024 ligger i `club-archive-data.js`. Her er snapshots og rangtal kun med, når de kan læses direkte af daterede spilskærmbilleder.
+
 ## GitHub Pages
 
 Upload indholdet i denne mappe til roden af et GitHub-repository, og vælg derefter **Settings → Pages → Deploy from a branch → main / root**.

@@ -22,6 +22,7 @@
           <a class="active" href="#overblik">Overblik</a>
           <a href="#rekorder">Rekorder</a>
           <a href="#saesonhistorik">Sæsoner</a>
+          <a href="#klubarkiv-2023">2023</a>
           <a href="#vifarank">Vifarank</a>
           <a href="#egen-avl">Egen avl</a>
           <a href="#trup">Trup</a>
@@ -77,6 +78,23 @@
             <div class="ledger-pagination"><span id="season-page-label">—</span><div><button id="season-prev" type="button" aria-label="Forrige side">←</button><button id="season-next" type="button" aria-label="Næste side">→</button></div></div>
           </article>
           <p class="season-source-note">Historik indlæst fra Virtual Manager klubside 165607 den 8. december 2026.</p>
+        </section>
+
+        <section class="section-block archive-section" id="klubarkiv-2023">
+          <div class="section-heading">
+            <div><p class="eyebrow">TILBAGEBLIK · 2023–24</p><h2>Klubben på vej op</h2></div>
+            <p class="section-aside">Gamle holdbilleder, ligaresultater og træningsnoter samlet som daterede nedslag.</p>
+          </div>
+          <div id="club-snapshot-grid" class="club-snapshot-grid"></div>
+          <div class="vifarank-history archive-rank-history">
+            <div class="vifarank-history-heading"><span class="eyebrow">VIFARANK-PUNKTER · 2023</span><span>Fra kluboversigt og graf</span></div>
+            <div id="vifarank-checkpoints" class="vifarank-checkpoints"></div>
+          </div>
+          <article class="archive-training-card">
+            <div class="finance-subhead"><div><span class="eyebrow">TRÆNINGSPLAN</span><h3 id="training-period-title">—</h3></div><strong id="training-day-count" class="archive-day-count">—</strong></div>
+            <p class="season-chart-hint">Planlagt træning fordelt på position over perioden.</p>
+            <div id="training-summary" class="training-summary"></div>
+          </article>
         </section>
 
         <section class="section-block vifarank-section" id="vifarank">
@@ -207,6 +225,7 @@
       <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">MF</span><span><strong>marcus allback forever</strong><small>KLUBARKIV · VIRTUAL MANAGER</small></span></a><span>ET LEVENDE KLUBARKIV</span><a href="#top">TIL TOPPEN ↑</a></footer>
     </div>
     <script src="data.js"></script>
+    <script src="club-archive-data.js"></script>
     <script src="club-history-data.js"></script>
     <script src="vifarank-data.js"></script>
     <script src="finance-data.js"></script>

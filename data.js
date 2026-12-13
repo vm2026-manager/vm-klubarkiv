@@ -5,7 +5,7 @@
 */
 window.CLUB_DATA = {
   club: "marcus allback forever",
-  updatedAt: "2026-12-11",
+  updatedAt: "2026-12-13",
   rosterCount: 41,
   topScorerId: "mads-flach-asp",
   appearances: [
@@ -78,6 +78,10 @@ window.CLUB_DATA = {
     { player: "Claes Frost Asp", date: "30.10 · 15:42", detail: "Købt af Gemunde fra Cosmos Olympic", fee: "127.000 C", matches: 65, goals: 0, average: 6.0 },
     { player: "Claes Frost Asp", date: "18.10 · 19:30", detail: "Købt af Cosmos Olympic fra marcus allback forever", fee: "399.999 C", matches: 5, goals: 0, average: 5.2 },
     { player: "Claes Frost Asp", date: "03.02.2025 · 20:29", detail: "Hentet på fri transfer af marcus allback forever", fee: "2.051 C", matches: 1819, goals: 0, average: 5.8 },
+    { player: "Bastian Asp", date: "27.11.2023 · 08:58", detail: "Købt af Manchester Deluxe fra marcus allback forever", fee: "10.000.000 C", matches: 0, goals: 0, average: 0.0 },
+    { player: "Bastian Asp", date: "13.11.2023 · 05:30", detail: "Hentet på fri transfer af marcus allback forever", fee: "2.087 C", matches: 0, goals: 0, average: 0.0 },
+    { player: "Kristian Asp", date: "05.10.2023 · 14:56", detail: "Købt af fcFlæske fra marcus allback forever", fee: "6.500.000 C", matches: 0, goals: 0, average: 0.0 },
+    { player: "Kristian Asp", date: "17.09.2023 · 13:39", detail: "Hentet på fri transfer af marcus allback forever", fee: "1.903 C", matches: 0, goals: 0, average: 0.0 },
     { player: "Bertram Asp", date: "22.05.2024 · 06:15", detail: "Hentet på fri transfer", fee: "2.277 C", matches: 2335, goals: 0, average: 7.1 },
     { player: "Paw Nygaard Asp", date: "26.09.2024 · 11:48", detail: "Hentet på fri transfer", fee: "2.637 C", matches: 2118, goals: 159, average: 6.7 },
     { player: "Nicolaj Nygaard Asp", date: "30.06.2024 · 11:58", detail: "Hentet på fri transfer", fee: "2.010 C", matches: 1709, goals: 26, average: 6.4 },

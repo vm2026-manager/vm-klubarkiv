@@ -100,6 +100,20 @@
     updateSeasons();
   }
 
+  const archive = window.CLUB_ARCHIVE;
+  if (archive) {
+    $("#club-snapshot-grid").innerHTML = archive.snapshots.map((item) => `<article class="club-snapshot-card">
+      <span class="archive-date">${item.date}</span><h3>${item.division}</h3><strong class="archive-result">${item.headline}</strong>
+      <div class="archive-stats">${item.stats.map((stat) => `<span>${stat}</span>`).join("")}</div>
+      ${item.scorers ? `<p class="archive-scorers"><b>Topscorere:</b> ${item.scorers.join(" · ")}</p>` : ""}
+    </article>`).join("");
+    const plan = archive.training;
+    $("#training-period-title").textContent = `${plan.start} – ${plan.end}`;
+    $("#training-day-count").textContent = `${format(plan.days)} dage`;
+    $("#training-summary").innerHTML = plan.positions.map((position) => `<div class="training-position"><strong>${position.name}</strong><div>${position.exercises.map((exercise) => `<span>${exercise.name}<b>${format(exercise.days)}</b></span>`).join("")}</div></div>`).join("");
+    $("#vifarank-checkpoints").innerHTML = archive.vifarank.map((point) => `<article><span>${point.date}</span><strong>#${format(point.rank)}</strong><small>${point.change ? `${point.change > 0 ? "↑" : "↓"} ${format(Math.abs(point.change))} siden sidst vist` : "Rang vist i grafen"}</small></article>`).join("");
+  }
+
   const vifarank = window.VIFARANK_DATA;
   if (vifarank?.points?.length) {
     const points = vifarank.points;
@@ -142,7 +156,12 @@
     <div><span class="card-rank">NR. ${String(player.rank).padStart(2, "0")} · EGEN AVL</span><h3>${player.name}</h3><p>${player.position}</p><div class="rating-badge"><strong>${player.rating}</strong><small>vurdering</small></div></div>
   </article>`).join("");
 
-  $("#history-grid").innerHTML = data.histories.map((entry) => `<article class="history-card">
+  const historyTimestamp = (entry) => {
+    const match = entry.date.match(/^(\d{2})\.(\d{2})(?:\.(\d{4}))?(?:\s*·\s*(\d{2}):(\d{2}))?/);
+    if (!match) return 0;
+    return new Date(Number(match[3] || 2026), Number(match[2]) - 1, Number(match[1]), Number(match[4] || 0), Number(match[5] || 0)).getTime();
+  };
+  $("#history-grid").innerHTML = [...data.histories].sort((a, b) => historyTimestamp(b) - historyTimestamp(a)).map((entry) => `<article class="history-card">
     <span class="history-date">${entry.date}</span><h3>${entry.player}</h3><p>${entry.detail}${entry.fee !== "—" ? ` · ${entry.fee}` : ""}</p>
     <div class="history-stats"><span>KAMPE<strong>${format(entry.matches)}</strong></span><span>MÅL<strong>${format(entry.goals)}</strong></span><span>SNIT<strong>${entry.average == null ? "—" : entry.average.toLocaleString("da-DK", { minimumFractionDigits: 1 })}</strong></span></div>
   </article>`).join("");
