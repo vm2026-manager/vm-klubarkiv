@@ -5,8 +5,8 @@
 */
 window.CLUB_DATA = {
   club: "marcus allback forever",
-  updatedAt: "2026-12-13",
-  rosterCount: 41,
+  updatedAt: "2026-12-14",
+  rosterCount: 40,
   topScorerId: "mads-flach-asp",
   appearances: [
     { id: "bertram-asp", name: "Bertram Asp", matches: 2335, goals: 0, average: 7.1, period: "2024–2026", photo: "assets/photos/bertram-asp.jpg" },
@@ -14,6 +14,7 @@ window.CLUB_DATA = {
     { id: "paw-nygaard-asp", name: "Paw Nygaard Asp", matches: 2118, goals: 159, average: 6.7, period: "2024–2026", photo: "assets/photos/paw-nygaard-asp.jpg" },
     { id: "sven-blicher-asp", name: "Sven Blicher Asp", matches: 2049, goals: 0, average: 6.0, period: "2025–2026 · Historisk", photo: "assets/photos/sven-blicher-asp.png" },
     { id: "mads-flach-asp", name: "Mads Flach Asp", matches: 1999, goals: 734, average: 6.8, period: "2025–2026", photo: "assets/photos/mads-flach-asp.jpg" },
+    { id: "rene-blicher-asp", name: "Rene Blicher Asp", matches: 1968, goals: 0, average: 5.8, period: "2025–2026 · Historisk" },
     { id: "jonathan-asp", name: "Jonathan Asp", matches: 1917, goals: null, average: null, period: "2024–2025", photo: "assets/photos/jonathan-asp.jpg" },
     { id: "gudmund-nygaard-asp", name: "Gudmund Nygaard Asp", matches: 1846, goals: null, average: null, period: "2024–2026" },
     { id: "gudmund-blicher-asp", name: "Gudmund Blicher Asp", matches: 1825, goals: 3, average: 5.8, period: "2025–2026", photo: "assets/photos/gudmund-blicher-asp.jpg" },
@@ -42,7 +43,6 @@ window.CLUB_DATA = {
     { name: "Jonathan Asp", position: "Midtbane", rating: 90, value: 37200000, photo: "assets/photos/jonathan-asp.jpg" },
     { name: "Jens Asp", position: "Midtbane", rating: 85, value: 6150000 },
     { name: "Troels Stener Asp", position: "Midtbane", rating: 70, value: 3950000, transferListed: 6900000 },
-    { name: "Rene Blicher Asp", position: "Midtbane", rating: 68, value: 357000 },
     { name: "Finn Blicher Asp", position: "Midtbane", rating: 68, value: 359000 },
     { name: "Jonathan Holst Asp", position: "Midtbane", rating: 66, value: 3720000, transferListed: 7900000 },
     { name: "Herman Nergaard Asp", position: "Midtbane", rating: 58, value: 2210000 },
@@ -67,6 +67,8 @@ window.CLUB_DATA = {
     { name: "Emil Pagnol", position: "Angreb", rating: 8, value: 21300, transferListed: 150000 }
   ],
   histories: [
+    { player: "Rene Blicher Asp", date: "14.12.2026 · 12:14", detail: "Købt af The Chris Rockets fra marcus allback forever · klublegende efter 1.968 kampe", fee: "400.000 C", matches: 0, goals: 0, average: 0.0 },
+    { player: "Rene Blicher Asp", date: "30.03.2025 · 11:37", detail: "Hentet på fri transfer af marcus allback forever", fee: "1.721 C", matches: 1968, goals: 0, average: 5.8 },
     { player: "Sven Blicher Asp", date: "10.12.2026 · 04:50", detail: "Frigivet fra marcus allback forever ved kontraktudløb", fee: "0 C", matches: null, goals: null, average: null },
     { player: "Sven Blicher Asp", date: "13.04.2025 · 08:28", detail: "Hentet på fri transfer af marcus allback forever", fee: "1.529 C", matches: 2049, goals: 0, average: 6.0 },
     { player: "Gudmund Blicher Asp", date: "25.10 · 20:05", detail: "Købt af Sons Of The Desert fra marcus allback forever", fee: "2.000.001 C", matches: 170, goals: 0, average: 5.9 },
