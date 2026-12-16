@@ -5,7 +5,7 @@
 */
 window.CLUB_DATA = {
   club: "marcus allback forever",
-  updatedAt: "2026-12-14",
+  updatedAt: "2026-12-16",
   rosterCount: 39,
   topScorerId: "mads-flach-asp",
   appearances: [
