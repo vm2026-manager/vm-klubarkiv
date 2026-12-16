@@ -6,12 +6,13 @@
 window.CLUB_DATA = {
   club: "marcus allback forever",
   updatedAt: "2026-12-14",
-  rosterCount: 40,
+  rosterCount: 39,
   topScorerId: "mads-flach-asp",
   appearances: [
     { id: "bertram-asp", name: "Bertram Asp", matches: 2335, goals: 0, average: 7.1, period: "2024–2026", photo: "assets/photos/bertram-asp.jpg" },
     { id: "allan-nygaard-asp", name: "Allan Nygaard Asp", matches: 2206, goals: null, average: null, period: "2024–2026" },
     { id: "paw-nygaard-asp", name: "Paw Nygaard Asp", matches: 2118, goals: 159, average: 6.7, period: "2024–2026", photo: "assets/photos/paw-nygaard-asp.jpg" },
+    { id: "finn-blicher-asp", name: "Finn Blicher Asp", matches: 2095, goals: 17, average: 6.4, period: "2025–2026 · Historisk" },
     { id: "sven-blicher-asp", name: "Sven Blicher Asp", matches: 2049, goals: 0, average: 6.0, period: "2025–2026 · Historisk", photo: "assets/photos/sven-blicher-asp.png" },
     { id: "mads-flach-asp", name: "Mads Flach Asp", matches: 1999, goals: 734, average: 6.8, period: "2025–2026", photo: "assets/photos/mads-flach-asp.jpg" },
     { id: "rene-blicher-asp", name: "Rene Blicher Asp", matches: 1968, goals: 0, average: 5.8, period: "2025–2026 · Historisk" },
@@ -43,7 +44,6 @@ window.CLUB_DATA = {
     { name: "Jonathan Asp", position: "Midtbane", rating: 90, value: 37200000, photo: "assets/photos/jonathan-asp.jpg" },
     { name: "Jens Asp", position: "Midtbane", rating: 85, value: 6150000 },
     { name: "Troels Stener Asp", position: "Midtbane", rating: 70, value: 3950000, transferListed: 6900000 },
-    { name: "Finn Blicher Asp", position: "Midtbane", rating: 68, value: 359000 },
     { name: "Jonathan Holst Asp", position: "Midtbane", rating: 66, value: 3720000, transferListed: 7900000 },
     { name: "Herman Nergaard Asp", position: "Midtbane", rating: 58, value: 2210000 },
     { name: "William Ryhl Asp", position: "Midtbane", rating: 43, value: 820000 },
@@ -67,6 +67,8 @@ window.CLUB_DATA = {
     { name: "Emil Pagnol", position: "Angreb", rating: 8, value: 21300, transferListed: 150000 }
   ],
   histories: [
+    { player: "Finn Blicher Asp", date: "15.12.2026 · 23:16", detail: "Købt af Horticultural FC fra marcus allback forever · klublegende efter 2.095 kampe", fee: "200.000 C", matches: 2, goals: 0, average: 7.5 },
+    { player: "Finn Blicher Asp", date: "19.03.2025 · 19:55", detail: "Hentet på fri transfer af marcus allback forever", fee: "1.250 C", matches: 2095, goals: 17, average: 6.4 },
     { player: "Rene Blicher Asp", date: "14.12.2026 · 12:14", detail: "Købt af The Chris Rockets fra marcus allback forever · klublegende efter 1.968 kampe", fee: "400.000 C", matches: 0, goals: 0, average: 0.0 },
     { player: "Rene Blicher Asp", date: "30.03.2025 · 11:37", detail: "Hentet på fri transfer af marcus allback forever", fee: "1.721 C", matches: 1968, goals: 0, average: 5.8 },
     { player: "Sven Blicher Asp", date: "10.12.2026 · 04:50", detail: "Frigivet fra marcus allback forever ved kontraktudløb", fee: "0 C", matches: null, goals: null, average: null },
